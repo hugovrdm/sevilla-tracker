@@ -1,0 +1,34 @@
+name: Actualizar datos
+on:
+  schedule:
+    - cron: "17 23 * * *"   # 00:17 en Madrid (invierno), tras los partidos
+    - cron: "17 5 * * *"    # 06:17, por si algún partido terminó tarde
+    - cron: "17 12 * * *"   # 13:17, para recoger el vídeo resumen de DAZN
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: update-data
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Descargar datos de ESPN
+        run: node scripts/update.mjs
+      - name: Generar la página
+        run: python3 build.py
+      - name: Guardar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src index.html
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Datos actualizados $(date -u +%F)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
