@@ -5,6 +5,9 @@ Página interactiva de la temporada 2026-27 del Sevilla FC en LaLiga: mapa de go
 Web: https://hugovrdm.github.io/sevilla-tracker/
 
 - `index.html`: la página (autocontenida).
-- `src/`: plantilla y datos. `python build.py` vuelve a generar `index.html`.
+- `src/template.html`: la plantilla. `python build.py` mete los datos y genera `index.html`.
+- `scripts/update.mjs`: descarga ESPN, entrena el modelo de xG con todos los tiros de LaLiga y escribe `src/data.json` (caché en `src/cache/`).
+- `.github/workflows/update.yml`: lo ejecuta tres veces al día y publica si hay cambios. También se puede lanzar a mano desde la pestaña Actions.
+- `src/videos.json`: resumen de DAZN de cada partido y, si se han medido, los segundos de cada gol. Los resúmenes nuevos se buscan solos en el canal de DAZN.
 
-Datos: ESPN (snapshot del 8 de diciembre de 2026). Vídeos: resúmenes de DAZN Fútbol en YouTube. Fotos: Wikimedia Commons (créditos en el pie de la página). Proyecto no oficial.
+Datos: ESPN, actualizados automáticamente. Vídeos: resúmenes de DAZN Fútbol en YouTube. Fotos: Wikimedia Commons (créditos en el pie de la página). Proyecto no oficial.
