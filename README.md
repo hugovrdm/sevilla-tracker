@@ -4,6 +4,8 @@ Página interactiva de la temporada 2026-27 del Sevilla FC en LaLiga: mapa de go
 
 Web: https://hugovrdm.github.io/sevilla-tracker/
 
+«Mis momentos» recoge el gol de Mbia en Mestalla y la carrera de Jesús Navas. Los recuerdos que se escriben ahí se guardan solo en el navegador (`localStorage`), nunca en el repositorio.
+
 - `index.html`: la página (autocontenida).
 - `src/template.html`: la plantilla. `python build.py` mete los datos y genera `index.html`.
 - `scripts/update.mjs`: descarga ESPN, entrena el modelo de xG con todos los tiros de LaLiga y escribe `src/data.json` (caché en `src/cache/`).

@@ -15,6 +15,7 @@
    LAYOUT: banda roja con cifras clave, campo a la izquierda y panel de goles a la derecha, luego probabilidades, jugadores, resultados, tabla. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#120809);--ink:light-dark(#17110f,#f6eeec);--mute:light-dark(#6b5f5c,#b9a9a6);--line:light-dark(#ece4e2,#2e1d1e);--card:light-dark(#faf6f5,#1c0f10);--red:#d6001c;--redk:light-dark(#b30017,#ff3b4f);--gold:#e8b428;--grass1:#2f7a3b;--grass2:#2a6f35;--win:light-dark(#1f8a4c,#3fc27a);--draw:light-dark(#8a7f7c,#a99d9a);--loss:light-dark(#c4001a,#ff4d5e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{scroll-padding-top:44px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
@@ -139,6 +140,36 @@ input[type=search]{flex:1 1 200px;max-width:340px}input:focus-visible{outline:3p
 .vfall>*:not(.vthumb){position:relative}
 .vplay{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--red);color:#fff;text-decoration:none;font-size:34px;box-shadow:0 10px 30px rgba(0,0,0,.5);padding-left:6px}
 .vplay:hover{transform:scale(1.06)}
+/* Mis momentos: la noche de Mestalla, siempre oscura en los dos temas */
+.mom{color-scheme:dark;background:#2b060c;color:var(--ink);--card:#3a0d14;--line:#5d2730;--mute:#d3b3b4}
+.today{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 0;font-size:17px}.today b{color:var(--gold)}
+.mtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 26px}
+.mtabs button{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;text-align:left;padding:12px 18px;border-radius:14px;font:600 18px/1.25 Barlow}
+.mtabs button b{font:700 clamp(44px,8vw,76px)/.95 "Barlow Condensed"}
+.mtabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mom h3{font-size:clamp(26px,3.4vw,34px);font-weight:700}.mom p{max-width:66ch}
+.mboard{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 18px;margin-bottom:10px;font-weight:600}
+.mboard .r{font:700 30px/1 "Barlow Condensed"}.mboard .st{padding:4px 12px;border-radius:8px;background:#120809;color:#fff}.mboard.in .st{background:var(--gold);color:#17110f}
+.mpitch{position:relative;border-radius:16px;overflow:hidden;background:var(--grass1);aspect-ratio:63/36}.mpitch svg{display:block;width:100%;height:100%}
+.mpitch .flash{top:70%}.mpitch text{font:600 2.3px Barlow;fill:#fff;paint-order:stroke;stroke:#17351d;stroke-width:.5px}
+.msteps{list-style:none;margin:16px 0;padding:0}.msteps li{padding:9px 0;border-top:1px solid var(--line);color:var(--mute)}.msteps li.on{color:var(--gold);font-weight:600}
+.tie{display:flex;gap:2px;height:44px;margin:14px 0 6px}.tie i{display:grid;place-items:center;min-width:5px;font:600 14px Barlow;border-radius:4px;overflow:hidden;white-space:nowrap}
+.tie .in{background:var(--gold);color:#17110f}.tie .eq{background:#8a6a6d;color:#fff}.tie .out{background:#120809;color:#fff}
+.legs{display:grid;grid-template-columns:90fr 97fr;gap:2px;font-size:14px;color:var(--mute)}.legs span+span{border-left:2px solid var(--mute);padding-left:6px}
+.tgoals{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px 18px}.tgoals b{font:700 22px/1.1 "Barlow Condensed";display:block}.tgoals .s b{color:var(--gold)}.tgoals span{font-size:14px;color:var(--mute)}
+.nst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.nst b{display:block;font:700 clamp(38px,7vw,68px)/1 "Barlow Condensed"}.nst span{font-size:15px;color:var(--mute)}@media(max-width:480px){.nst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nbars{display:flex;gap:2px;height:210px;align-items:stretch}
+.nbars button{flex:1 1 0;padding:0;border:0;background:none;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;border-radius:4px}
+.nbars button i{display:block;width:100%;max-width:30px;background:#c9959a;border-radius:4px 4px 0 0}.nbars button:hover i{background:#fff}.nbars button[aria-pressed=true]{background:none;color:inherit}.nbars button[aria-pressed=true] i{background:var(--red);box-shadow:0 0 0 2px #fff}
+.nbars u{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.nbars .city{flex:4 1 0}.nbars .city i{max-width:none;height:100%;display:grid;place-items:center;text-align:center;font:600 14px/1.2 Barlow;color:var(--mute);background:none;border:1px dashed var(--mute);border-bottom:0}.nbars .city:hover i{background:none;color:#fff}.nbars .city[aria-pressed=true] i{background:#120809;color:#fff}
+.nax{display:flex;justify-content:space-between;border-top:1px solid var(--mute);font-size:13px;color:var(--mute);padding-top:4px}
+.nsel{min-height:112px;margin-top:14px}.nsel b{font:700 26px/1.1 "Barlow Condensed"}.nsel p{margin:4px 0}
+.mem{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.memf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.memf label{font-weight:600;font-size:15px}.memf label:last-child{grid-column:1/-1}@media(max-width:560px){.memf{grid-template-columns:minmax(0,1fr)}}
+.memf input,.memf textarea{display:block;width:100%;margin-top:4px;font:400 16px/1.5 Barlow;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--mute);background:#1c0508;color:#fff}.memf textarea{min-height:120px;resize:vertical}.memf textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msrc{font-size:13px;margin-top:22px}.msrc,.msrc a{color:var(--mute)}
 footer{background:#17110f;color:#e9dcd9;font-size:14px}footer a{color:#fff}
 @media(max-width:600px){table{font-size:13px}.hide-s{display:none}.kpi{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -151,7 +182,50 @@ footer{background:#17110f;color:#e9dcd9;font-size:14px}footer a{color:#fff}
   <div><span class="formlab">Últimos 5 <small>· antiguo → reciente</small></span><div class="form" id="form"></div></div></div></div>
  <div class="kpis" id="kpis"></div>
 </div></header>
-<nav><div class="scroll"><a href="#goles">Mapa de goles</a><a href="#probabilidades">Probabilidades</a><a href="#jugadores">Jugadores</a><a href="#partidos">Partidos</a><a href="#clasificacion">Clasificación</a></div></nav>
+<nav><div class="scroll"><a href="#momentos">Mis momentos</a><a href="#goles">Mapa de goles</a><a href="#probabilidades">Probabilidades</a><a href="#jugadores">Jugadores</a><a href="#partidos">Partidos</a><a href="#clasificacion">Clasificación</a></div></nav>
+
+<section class="band mom" id="momentos"><div class="wrap">
+ <h2>Mis momentos sevillistas</h2>
+ <div class="today" id="mtoday"></div>
+ <div class="mtabs" role="tablist" aria-label="Momentos"><button role="tab" id="mt-mbia" aria-controls="mp-mbia" aria-selected="true"><b>94′</b><span>El gol de Mbia en Mestalla</span></button><button role="tab" id="mt-navas" aria-controls="mp-navas" aria-selected="false" tabindex="-1"><b>705</b><span>Los partidos de Jesús Navas</span></button></div>
+
+ <div role="tabpanel" id="mp-mbia" aria-labelledby="mt-mbia">
+  <div class="mgrid"><div>
+   <div class="mboard" id="mboard"><span class="r" id="mres"></span><span id="mglo"></span><span class="st" id="mst"></span></div>
+   <div class="mpitch"><svg id="mpitch" viewBox="8 -5 63 36" role="img" aria-label="Recreación del gol: Coke saca de banda, Fazio peina en el primer palo y Mbia cabecea a gol"></svg><div class="flash" id="mflash">¡GOL!</div></div>
+   <div class="controls"><button class="pri" id="mplay">▶ Revivir el gol</button><a class="vbtn alt" href="https://www.youtube.com/results?search_query=gol+de+Mbia+Valencia+Sevilla+2014" target="_blank" rel="noopener">Buscar el vídeo en YouTube</a></div>
+   <p class="note">Recreación aproximada. Las crónicas cuentan quién saca, quién peina y que Mbia cabecea en el área pequeña; la banda y las posiciones exactas son orientativas.</p>
+  </div><div>
+   <h3>El Sevilla estaba eliminado. Quedaba un saque de banda.</h3>
+   <p>Mestalla, 1 de mayo de 2014, vuelta de la semifinal de la Europa League. El Valencia había remontado el 2-0 de la ida y ganaba 3-0.</p>
+   <ol class="msteps" id="msteps"><li>Coke saca de banda, en largo, hacia el área.</li><li>Fazio la peina en el primer palo.</li><li>Mbia entra en el área pequeña y cabecea a la red de Diego Alves.</li></ol>
+   <p>Trece días después, en Turín, el Sevilla ganó la final al Benfica en los penaltis (0-0, 4-2). Mbia marcó el suyo.</p>
+  </div></div>
+  <h3 style="margin-top:30px">Veinticinco minutos fuera de la final</h3>
+  <div class="tie" id="tie" role="img" aria-label="Estado de la eliminatoria: igualada hasta el 33 de la ida, Sevilla dentro hasta el 26 de la vuelta, igualada hasta el 69, eliminado hasta el 94 y clasificado con el gol de Mbia"></div>
+  <div class="legs"><span>Ida, en el Sánchez-Pizjuán</span><span>Vuelta, en Mestalla</span></div>
+  <ul class="tgoals" id="tgoals"></ul>
+  <div class="mem"><h3>Mi 1 de mayo de 2014</h3>
+   <div class="memf"><label>Dónde lo viví<input id="mm-mbia-donde" data-mem="mbia.donde" autocomplete="off"></label><label>Con quién<input id="mm-mbia-quien" data-mem="mbia.quien" autocomplete="off"></label><label>Lo que recuerdo<textarea id="mm-mbia-texto" data-mem="mbia.texto"></textarea></label></div></div>
+  <p class="msrc">Fuentes: <a href="https://www.eldesmarque.com/futbol/sevilla-fc/20230501/el-gol-que-mas-grito-el-sevillismo-cumple-nueve-anos_161341521.html" target="_blank" rel="noopener">ElDesmarque</a>, <a href="https://www.hastalamuerte.net/valencia-cf-3-1-sevilla-fc-mbia-obra-el-milagro-imposible/" target="_blank" rel="noopener">Hastalamuerte.net</a>, <a href="https://www.sbs.com.au/news/article/late-mbia-strike-lands-sevilla-in-europa-final/4se6uhk6g" target="_blank" rel="noopener">SBS</a> y ESPN (<a href="https://www.espn.com/soccer/report/_/gameId/391818" target="_blank" rel="noopener">ida</a> y <a href="https://espndeportes.espn.com/futbol/reporte/_/juegoId/391820" target="_blank" rel="noopener">vuelta</a>). El minuto de algún gol varía en uno según la fuente.</p>
+ </div>
+
+ <div role="tabpanel" id="mp-navas" aria-labelledby="mt-navas" hidden>
+  <h3>Se fue una vez. Volvió para quedarse hasta el final.</h3>
+  <p>De Los Palacios y Villafranca. Debutó con 18 años recién cumplidos y se retiró con 39, como el jugador con más partidos y más títulos de la historia del club.</p>
+  <div class="nst"><div><b>705</b><span>partidos con el Sevilla</span></div><div><b>40</b><span>goles</span></div><div><b>8</b><span>títulos, cuatro de ellos Europa League</span></div><div><b>4</b><span>títulos con España, un Mundial y dos Eurocopas entre ellos</span></div></div>
+  <h3>Sus partidos de Liga, temporada a temporada</h3>
+  <p class="note" style="margin:4px 0 12px">Cada punto dorado es un título con el Sevilla. Pulsa una temporada.</p>
+  <div class="nbars" id="nbars" role="group" aria-label="Temporadas de Jesús Navas"></div>
+  <div class="nax"><span>2003-04</span><span>2024-25</span></div>
+  <div class="nsel" id="nsel" aria-live="polite"></div>
+  <div class="mem"><h3>Mi Jesús Navas</h3>
+   <div class="memf"><label>Dónde lo viví<input id="mm-navas-donde" data-mem="navas.donde" autocomplete="off"></label><label>Con quién<input id="mm-navas-quien" data-mem="navas.quien" autocomplete="off"></label><label>Lo que recuerdo<textarea id="mm-navas-texto" data-mem="navas.texto"></textarea></label></div></div>
+  <p class="msrc">Fuentes: <a href="https://sevillafc.es/en/current/news/navas-statistic-games-2024" target="_blank" rel="noopener">Sevilla FC</a>, <a href="https://theanalyst.com/articles/jesus-navas-sevilla-legend-retirement" target="_blank" rel="noopener">Opta Analyst</a> y <a href="https://en.wikipedia.org/wiki/Jes%C3%BAs_Navas" target="_blank" rel="noopener">Wikipedia</a> (partidos y goles por temporada).</p>
+ </div>
+ <div class="controls"><button id="memsave">Guardar copia</button><button id="memcopy">Copiar como texto</button><button id="memload">Recuperar copia</button><input type="file" id="memfile" accept=".json,application/json" hidden></div>
+ <p class="note" id="memmsg" role="status">Lo que escribas se guarda solo en este dispositivo. No se publica, y quien abra la web no lo ve.</p>
+</div></section>
 
 <section class="band" id="goles"><div class="wrap">
  <h2>Dónde nacen los goles</h2>
@@ -513,6 +587,60 @@ $("whatif").querySelectorAll(".wirow").forEach(row=>{const f=NXT[+row.dataset.i]
  bs.forEach(b=>b.onclick=()=>{ins.forEach(x=>x.value="");if(b.dataset.k)FORCE.set(f,{k:b.dataset.k});else FORCE.delete(f);mark(b.dataset.k);resim()});
  ins.forEach(x=>x.oninput=()=>{const a=ins[0].value,b=ins[1].value;if(a!==""&&b!==""){const s=[Math.max(0,Math.min(15,parseInt(a)||0)),Math.max(0,Math.min(15,parseInt(b)||0))];FORCE.set(f,{s});mark(null);resim()}else if(FORCE.get(f)?.s){FORCE.delete(f);mark("");resim()}})});
 $("wreset").onclick=()=>{FORCE.clear();$("whatif").querySelectorAll(".wirow").forEach(row=>{row.classList.remove("set");row.querySelectorAll("input").forEach(x=>x.value="");row.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===""))});resim()};
+// ——— Mis momentos ———
+{
+const tabs=["mbia","navas"],show=k=>tabs.forEach(t=>{const on=t==k,b=$("mt-"+t);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$("mp-"+t).hidden=!on});
+tabs.forEach((t,i)=>{const b=$("mt-"+t);b.onclick=()=>show(t);b.onkeydown=e=>{if(e.key=="ArrowRight"||e.key=="ArrowLeft"){const n=tabs[1-i];show(n);$("mt-"+n).focus()}}});
+
+// El gol de Mbia. Posiciones aproximadas, en metros (x: ancho del campo, y: distancia a la línea de gol)
+const COKE=[68,13],FAZ=[39.2,5.2],MB0=[31,14],MB=[33.2,4.4],NET=[31.8,-1.3],pt=$("mpitch"),steps=[...$("msteps").children];
+const who=(id,p,n,dx,dy,an,c)=>`<g id="${id}" transform="translate(${p})"><circle r="1.15" fill="${c}" stroke="${c=="#fff"?"#17110f":"#fff"}" stroke-width=".3"/><text x="${dx}" y="${dy}" text-anchor="${an}">${n}</text></g>`;
+pt.innerHTML=lines+`<path id="mtrail" fill="none" stroke="#fff" stroke-width=".4"/>`+who("mk",[34,.9],"Diego Alves",-1.9,.4,"end","#17110f")+who("mc",COKE,"Coke",-1.9,3.6,"end","var(--red)")+who("mf",FAZ,"Fazio",1.9,1.6,"start","var(--red)")+who("mm",MB0,"Mbia",-1.9,.8,"end","var(--red)")+`<circle id="mball" r=".85" fill="#fff" stroke="#17110f" stroke-width=".25"/>`;
+const ball=$("mball"),trail=$("mtrail"),put=(e,p)=>e.setAttribute("transform",`translate(${p})`);
+const board=g=>{$("mboard").classList.toggle("in",g);$("mres").textContent=`Valencia 3-${g?1:0} Sevilla`;$("mglo").textContent=`Global: Sevilla ${g?3:2}, Valencia 3`;$("mst").textContent=g?"A la final, por el gol fuera":"Eliminados"};
+let run=0;
+const step=i=>steps.forEach((l,j)=>l.classList.toggle("on",j==i));
+const reset=()=>{board(false);step(-1);put(ball,COKE);put($("mm"),MB0);trail.setAttribute("d","");$("mflash").classList.remove("on")};
+const go=(my,ms,cb)=>new Promise(r=>{if(RM){cb(1);return r()}const t0=performance.now(),f=n=>{if(my!=run)return r();const k=Math.max(0,Math.min(1,(n-t0)/ms));cb(k);k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms)),mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+async function goal(){const my=++run;reset();let d="M"+COKE;const fly=(a,b)=>k=>{const p=mix(a,b,k);put(ball,p);trail.setAttribute("d",d+" L"+p)};
+ step(0);await wait(700);if(my!=run)return;
+ const f1=fly(COKE,FAZ);await go(my,1300,k=>{f1(k);put($("mm"),mix(MB0,MB,k*.55))});if(my!=run)return;d+=" L"+FAZ;step(1);
+ const f2=fly(FAZ,MB);await go(my,520,k=>{f2(k);put($("mm"),mix(MB0,MB,.55+k*.45))});if(my!=run)return;d+=" L"+MB;step(2);
+ await go(my,300,fly(MB,NET));if(my!=run)return;
+ board(true);$("mflash").classList.add("on");await wait(1500);if(my==run)$("mflash").classList.remove("on")}
+reset();$("mplay").onclick=goal;
+
+$("tie").innerHTML=[[33,"eq","Iguales"],[57,"in","Dentro"],[26,"in","Dentro"],[43,"eq","Iguales"],[25,"out","Fuera"],[3,"in",""]].map(([n,c,t])=>`<i class="${c}" style="flex:${n} 1 0">${t}</i>`).join("");
+$("tgoals").innerHTML=[["33′ Mbia","1-0",1],["36′ Bacca","2-0",1],["14′ Feghouli","2-1"],["26′ Jonas","2-2. La UEFA se lo dio a Beto en propia puerta"],["69′ Mathieu","2-3"],["90+4′ Mbia","3-3, y a la final",1]].map(([a,b,s],i)=>`<li class="${s?"s":""}"><b>${a}</b><span>${i<2?"Ida":"Vuelta"} · global ${b}</span></li>`).join("");
+
+// Jesús Navas: [temporada, partidos de Liga, goles de Liga, títulos con el Sevilla, qué pasó]
+const NAV=[["2003-04",5,0,[],"Debuta el 23 de noviembre de 2003 en el campo del Espanyol, dos días después de cumplir 18 años."],["2004-05",23,2,[],""],["2005-06",34,2,["Copa de la UEFA"],"El primero de sus ocho títulos."],["2006-07",29,1,["Supercopa de Europa","Copa de la UEFA","Copa del Rey"],"Tres títulos en una temporada."],["2007-08",36,4,["Supercopa de España"],""],["2008-09",35,4,[],""],["2009-10",34,4,["Copa del Rey"],"Ese verano gana el Mundial de Sudáfrica y juega la final."],["2010-11",15,1,[],""],["2011-12",37,5,[],"Su temporada con más goles en Liga. En verano gana la Eurocopa."],["2012-13",37,0,[],"La última antes de marcharse a Manchester."],null,["2017-18",26,1,[],"Vuelve a casa. En diciembre de 2017 supera los 415 partidos de Pablo Blanco, el récord del club."],["2018-19",32,1,[],"En octubre de 2018, el estadio de la ciudad deportiva pasa a llamarse Jesús Navas."],["2019-20",38,0,["Europa League"],"En enero de 2020 es el primero en llegar a 500 partidos con el Sevilla."],["2020-21",34,0,[],""],["2021-22",25,0,[],""],["2022-23",32,0,["Europa League"],"Su cuarta Europa League con el Sevilla. Días después gana la Liga de Naciones con España."],["2023-24",29,0,[],"En verano gana su segunda Eurocopa, con 38 años, y deja la selección."],["2024-25",15,1,[],"Se despide del Sánchez-Pizjuán ganando 1-0 al Celta el 14 de diciembre de 2024. El 22 juega su último partido, en el Bernabéu."]];
+$("nbars").innerHTML=NAV.map((s,i)=>s?`<button data-i="${i}" aria-pressed="false" aria-label="${s[0]}: ${s[1]} partidos de Liga${s[3].length?", "+s[3].join(", "):""}" title="${s[0]}: ${s[1]} partidos">${"<u></u>".repeat(s[3].length)}<i style="height:${s[1]/38*76}%"></i></button>`:`<button class="city" data-i="${i}" aria-pressed="false" aria-label="2013 a 2017: Manchester City"><i>City</i></button>`).join("");
+const season=i=>{$("nbars").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i));const s=NAV[i];
+ $("nsel").innerHTML=s?`<b>${s[0]}</b><p>${s[1]} partidos de Liga, ${s[2]==1?"1 gol":s[2]+" goles"}.${s[3].length?` <span style="color:var(--gold);font-weight:600">${s[3].join(", ")}.</span>`:""}</p><p>${s[4]}</p>`:`<b>2013 a 2017, Manchester City</b><p>183 partidos y 8 goles en todas las competiciones, con una Premier y dos Copas de la Liga.</p>`};
+$("nbars").querySelectorAll("button").forEach(b=>b.onclick=()=>season(+b.dataset.i));season(NAV.length-1);
+
+// Tal día como hoy: [mes-día, año, texto, pestaña, temporada]
+const DAYS=[["04-24",2014,"el Sevilla ganaba 2-0 al Valencia en la ida, con goles de Mbia y Bacca","mbia"],["05-01",2014,"Mbia marcaba en Mestalla en el 94","mbia"],["05-14",2014,"el Sevilla ganaba la Europa League en Turín, con Mbia marcando en la tanda","mbia"],["11-23",2003,"debutaba Jesús Navas","navas",0],["12-14",2024,"Jesús Navas jugaba su último partido en el Sánchez-Pizjuán","navas",18],["12-22",2024,"Jesús Navas jugaba el último partido de su carrera","navas",18],["12-30",2024,"el Sánchez-Pizjuán se llenaba para el homenaje a Jesús Navas","navas",18]];
+{const [Y,m,d]=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-"),md=m+"-"+d,t=DAYS.find(x=>x[0]==md),n=t||DAYS.find(x=>x[0]>md)||DAYS[0];
+ const y=+Y+(n[0]<md?1:0)-n[1],yr=y==1?"un año":(["","","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez"][y]||y)+" años",[nm,nd]=n[0].split("-"),long=+nd+" de "+["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][nm-1];
+ $("mtoday").innerHTML=(t?`<span><b>Tal día como hoy, hace ${yr},</b> ${n[2]}.</span>`:`<span><b>Próxima fecha, el ${long}:</b> hará ${yr} que ${n[2]}.</span>`);
+ if(t){show(n[3]);if(n[4]!=null)season(n[4])}}
+
+// Recuerdos: solo en este dispositivo
+const KEY="sevilla-momentos-v1",inp=[...document.querySelectorAll("[data-mem]")],msg=t=>$("memmsg").textContent=t;let mem={};
+const okMem=o=>{const r={};for(const f of inp){const v=o&&o[f.dataset.mem];if(typeof v=="string")r[f.dataset.mem]=v}return r};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem));return true}catch(e){return false}},fill=()=>inp.forEach(f=>f.value=mem[f.dataset.mem]||"");
+try{mem=okMem(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+fill();
+inp.forEach(f=>f.oninput=()=>{mem[f.dataset.mem]=f.value;msg(store()?"Guardado en este dispositivo. Nadie más lo ve.":"Este navegador no deja guardar aquí. Copia el texto antes de cerrar la página.")});
+const some=()=>Object.values(mem).some(v=>v.trim())||(msg("Todavía no has escrito nada que copiar."),false);
+$("memsave").onclick=()=>{if(!some())return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(mem,null,1)],{type:"application/json"}));a.download="mis-momentos-sevillistas.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg("Copia creada: mis-momentos-sevillistas.json. Con «Recuperar copia» la cargas en otro dispositivo.")};
+$("memcopy").onclick=async()=>{if(!some())return;const L={donde:"Dónde",quien:"Con quién",texto:"Recuerdo"},t=[["mbia","El gol de Mbia"],["navas","Jesús Navas"]].map(([k,n])=>{const r=Object.keys(L).filter(x=>(mem[k+"."+x]||"").trim()).map(x=>L[x]+": "+mem[k+"."+x]);return r.length?n+"\n"+r.join("\n"):""}).filter(Boolean).join("\n\n");try{await navigator.clipboard.writeText(t);msg("Texto copiado.")}catch(e){msg("El navegador no ha dejado copiar. Usa «Guardar copia».")}};
+$("memload").onclick=()=>$("memfile").click();
+$("memfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const r=okMem(JSON.parse(await f.text()));if(!Object.keys(r).length)throw 0;mem={...mem,...r};fill();msg(store()?"Copia recuperada en este dispositivo.":"Copia cargada, pero este navegador no deja guardarla.")}catch(x){msg("Ese archivo no es una copia de tus momentos. No se ha cambiado nada.")}};
+}
 setTimeout(()=>renderSim(simulate(10000)),30);
 }
 </script>
