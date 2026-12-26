@@ -21,6 +21,12 @@ jobs:
         run: node scripts/update.mjs
       - name: Generar la página
         run: python3 build.py
+      - name: Avisar en Discord
+        # Sin el secreto DISCORD_WEBHOOK_URL no hace nada. Si Discord falla, la web se publica igual.
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: node scripts/notify.mjs
       - name: Guardar y publicar
         env:
           GH_TOKEN: ${{ github.token }}

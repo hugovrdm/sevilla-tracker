@@ -10,6 +10,7 @@ Web: https://hugovrdm.github.io/sevilla-tracker/
 - `src/template.html`: la plantilla. `python build.py` mete los datos y genera `index.html`.
 - `scripts/update.mjs`: descarga ESPN, entrena el modelo de xG con todos los tiros de LaLiga y escribe `src/data.json` (caché en `src/cache/`).
 - `.github/workflows/update.yml`: lo ejecuta tres veces al día y publica si hay cambios. También se puede lanzar a mano desde la pestaña Actions.
+- `scripts/notify.mjs`: avisa en Discord (webhook) de cada partido nuevo y de su resumen en vídeo. Necesita el secreto `DISCORD_WEBHOOK_URL` en el repo; sin él no hace nada. Lo ya avisado se guarda en `src/notified.json`. Para probarlo sin enviar nada: `DRY_RUN=1 node scripts/notify.mjs`.
 - `src/videos.json`: resumen de DAZN de cada partido y, si se han medido, los segundos de cada gol. Los resúmenes nuevos se buscan solos en el canal de DAZN.
 
 Datos: ESPN, actualizados automáticamente. Vídeos: resúmenes de DAZN Fútbol en YouTube. Fotos: Wikimedia Commons (créditos en el pie de la página). Proyecto no oficial.
