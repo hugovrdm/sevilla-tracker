@@ -176,7 +176,7 @@ input[type=search]{flex:1 1 200px;max-width:340px}input:focus-visible{outline:3p
 .memf input,.memf textarea{display:block;width:100%;margin-top:4px;font:400 16px/1.5 Barlow;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--mute);background:#1c0508;color:#fff}.memf textarea{min-height:120px;resize:vertical}.memf textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .msrc{font-size:13px;margin-top:22px}.msrc,.msrc a{color:var(--mute)}
 /* portada: próximo partido */
-.next{margin:clamp(56px,8vw,120px) 0 clamp(24px,4vw,48px);background:rgba(20,9,11,.74);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px;padding:clamp(16px,2.4vw,28px)}
+.next{margin:clamp(96px,10vw,140px) 0 clamp(24px,4vw,48px);background:rgba(20,9,11,.74);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px;padding:clamp(16px,2.4vw,28px)}
 .nxtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-weight:600}.nxtop .cd{color:var(--gold)}
 .nxgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:14px}@media(max-width:860px){.nxgrid{grid-template-columns:minmax(0,1fr)}}
 .nxt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:7px 0}
@@ -350,9 +350,9 @@ const av=(n,c)=>PH[n]?`<img class="av ${c}" src="${PH[n]}" alt="" loading="lazy"
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtUpd=iso=>{const d=new Date(iso);return d.toLocaleDateString("es-ES",{day:"numeric",month:"long",timeZone:"Europe/Madrid"})+", "+d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})};
-const subTxt=x=>$("sub").textContent="LaLiga EA Sports · datos del "+fmtUpd(DATA.updated)+(x||"");subTxt();$("upd").textContent=fmtUpd(DATA.updated);
+const subTxt=x=>$("sub").textContent=x;subTxt("Datos del "+fmtUpd(DATA.updated));$("upd").textContent=fmtUpd(DATA.updated);
 // La fecha de los datos solo cambia si hay novedades; la última revisión se lee de la tarea automática (si no responde, no se muestra).
-fetch("https://api.github.com/repos/hugovrdm/sevilla-tracker/actions/workflows/update.yml/runs?status=success&branch=main&per_page=1").then(r=>r.ok?r.json():null).then(j=>{const w=j?.workflow_runs?.[0]?.updated_at;if(w&&Date.parse(w)>Date.parse(DATA.updated))subTxt(" · revisado el "+fmtUpd(w))}).catch(()=>{});
+fetch("https://api.github.com/repos/hugovrdm/sevilla-tracker/actions/workflows/update.yml/runs?status=success&branch=main&per_page=1").then(r=>r.ok?r.json():null).then(j=>{const w=j?.workflow_runs?.[0]?.updated_at;if(w&&Date.parse(w)>Date.parse(DATA.updated))subTxt("Datos revisados el "+fmtUpd(w))}).catch(()=>{});
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FX=RES.split(";").filter(Boolean).map(s=>{const [d,h,a,r]=s.split(",");return{d,h:+h,a:+a,r:r?r.split("-").map(Number):null}});
 const fmtD=d=>{const [y,m,dd]=d.split("-");return +dd+" "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][m-1]};
