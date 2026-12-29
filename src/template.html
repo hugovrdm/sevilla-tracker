@@ -100,8 +100,6 @@ button.vbtn{border:0;font:600 15px Barlow}
 .vframe{position:relative;aspect-ratio:16/9;background:#000}.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vfall{position:absolute;inset:0;background:#120809;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}.vfall.on{display:flex}
 header .seg{border-color:rgba(255,255,255,.55)}header .seg button{background:transparent;color:#fff;min-height:40px}header .seg button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
-.hctl{display:flex;flex-direction:column;gap:12px;align-items:flex-end}@media(max-width:700px){.hctl{align-items:flex-start}}
-.formlab{font-size:14px;opacity:.92}.formlab small{opacity:.85;font-size:13px}
 .form i{position:relative;cursor:default}
 .form i:hover::after,.form i:focus::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;background:#17110f;color:#fff;font:500 13px/1.35 Barlow;white-space:pre;padding:6px 9px;border-radius:8px;z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;text-align:left}
 .form i:nth-child(-n+2):hover::after,.form i:nth-child(-n+2):focus::after{right:auto;left:0}
@@ -124,7 +122,7 @@ input[type=search]{flex:1 1 200px;max-width:340px}input:focus-visible{outline:3p
 .res{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font:700 14px "Barlow Condensed";color:#fff;background:var(--draw)}.res.W{background:var(--win)}.res.L{background:var(--loss)}
 .crest{flex:none;display:inline-block;vertical-align:middle}
 .mrow{display:flex;align-items:center;gap:8px;margin-top:6px}.mrow .o{flex:1}
-.wi{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:6px 0 4px}
+.wi{scroll-margin-top:72px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:6px 0 4px}
 .wihead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}.wihead b{font:700 22px "Barlow Condensed"}
 .wirow{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .wirow .wm{display:flex;align-items:center;gap:6px;font-weight:600;flex-wrap:wrap}.wirow .wd{color:var(--mute);font-size:14px}
@@ -176,6 +174,22 @@ input[type=search]{flex:1 1 200px;max-width:340px}input:focus-visible{outline:3p
 .memf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.memf label{font-weight:600;font-size:15px}.memf label:last-child{grid-column:1/-1}@media(max-width:560px){.memf{grid-template-columns:minmax(0,1fr)}}
 .memf input,.memf textarea{display:block;width:100%;margin-top:4px;font:400 16px/1.5 Barlow;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--mute);background:#1c0508;color:#fff}.memf textarea{min-height:120px;resize:vertical}.memf textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .msrc{font-size:13px;margin-top:22px}.msrc,.msrc a{color:var(--mute)}
+/* portada: próximo partido */
+.next{margin-top:24px;background:#2b060c;border-radius:16px;padding:clamp(16px,2.4vw,28px)}
+.nxtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-weight:600}.nxtop .cd{color:var(--gold)}
+.nxgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:14px}@media(max-width:860px){.nxgrid{grid-template-columns:minmax(0,1fr)}}
+.nxt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:7px 0}
+.nxt h2{font-size:clamp(32px,4.6vw,52px)}.nxt .form{margin:0;gap:4px}.next .form i{width:24px;height:24px}
+.nxt small{grid-column:2/-1;font-size:14px;color:#e6c9ca}
+.next .form i.L{background:#17080b;box-shadow:inset 0 0 0 1.5px #e6c9ca}
+@media(max-width:480px){.nxt .form{grid-column:2/-1}.nxt h2{grid-column:2/-1}}
+.nxp{display:flex;gap:2px;height:46px;border-radius:10px;overflow:hidden}.nxp i{display:grid;place-items:center;min-width:34px;font:700 22px "Barlow Condensed"}
+.nxp .s{background:var(--red);color:#fff}.nxp .d{background:#8a6a6d;color:#fff}.nxp .o{background:#fff;color:#17110f}
+.nxl{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;margin:6px 0 0;color:#e6c9ca}.nxl span{display:inline-flex;align-items:center;gap:6px}.nxl i{width:11px;height:11px;border-radius:3px}
+.nxs{margin:18px 0 0;font-weight:600}.nxif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.nxif b{display:block;font:700 clamp(30px,4vw,40px)/1.05 "Barlow Condensed"}.nxif span{font-size:14px;color:#e6c9ca}
+.nxbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.nxbtn button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);text-align:left}.nxbtn button:hover{background:rgba(255,255,255,.12)}
+.season{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-top:26px}.season h2{font-size:26px}.season+.kpis{margin-top:12px}
 footer{background:#17110f;color:#e9dcd9;font-size:14px}footer a{color:#fff}
 @media(max-width:600px){table{font-size:13px}.hide-s{display:none}.kpi{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -184,8 +198,9 @@ footer{background:#17110f;color:#e9dcd9;font-size:14px}footer a{color:#fff}
 <body>
 <header class="band"><div class="wrap">
  <div class="top"><div><h1>Sevilla FC, temporada 2026-27</h1><p id="sub">LaLiga EA Sports</p></div>
- <div class="hctl"><div class="seg" id="venue" role="group" aria-label="Qué partidos se cuentan"><button data-v="all" aria-pressed="true">Todos</button><button data-v="home" aria-pressed="false">En casa</button><button data-v="away" aria-pressed="false">Fuera</button></div>
-  <div><span class="formlab">Últimos 5 <small>· antiguo → reciente</small></span><div class="form" id="form"></div></div></div></div>
+ </div>
+ <div class="next" id="next" hidden></div>
+ <div class="season"><h2>La temporada en cifras</h2><div class="seg" id="venue" role="group" aria-label="Qué partidos se cuentan"><button data-v="all" aria-pressed="true">Todos</button><button data-v="home" aria-pressed="false">En casa</button><button data-v="away" aria-pressed="false">Fuera</button></div></div>
  <div class="kpis" id="kpis"></div>
 </div></header>
 <nav><div class="scroll"><a href="#momentos">Mis momentos</a><a href="#goles">Mapa de goles</a><a href="#probabilidades">Probabilidades</a><a href="#jugadores">Jugadores</a><a href="#partidos">Partidos</a><a href="#clasificacion">Clasificación</a></div></nav>
@@ -333,7 +348,9 @@ const av=(n,c)=>PH[n]?`<img class="av ${c}" src="${PH[n]}" alt="" loading="lazy"
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtUpd=iso=>{const d=new Date(iso);return d.toLocaleDateString("es-ES",{day:"numeric",month:"long",timeZone:"Europe/Madrid"})+", "+d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})};
-document.getElementById("sub").textContent="LaLiga EA Sports · datos actualizados el "+fmtUpd(DATA.updated);document.getElementById("upd").textContent=fmtUpd(DATA.updated);
+const subTxt=x=>$("sub").textContent="LaLiga EA Sports · datos del "+fmtUpd(DATA.updated)+(x||"");subTxt();$("upd").textContent=fmtUpd(DATA.updated);
+// La fecha de los datos solo cambia si hay novedades; la última revisión se lee de la tarea automática (si no responde, no se muestra).
+fetch("https://api.github.com/repos/hugovrdm/sevilla-tracker/actions/workflows/update.yml/runs?status=success&branch=main&per_page=1").then(r=>r.ok?r.json():null).then(j=>{const w=j?.workflow_runs?.[0]?.updated_at;if(w&&Date.parse(w)>Date.parse(DATA.updated))subTxt(" · revisado el "+fmtUpd(w))}).catch(()=>{});
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FX=RES.split(";").filter(Boolean).map(s=>{const [d,h,a,r]=s.split(",");return{d,h:+h,a:+a,r:r?r.split("-").map(Number):null}});
 const fmtD=d=>{const [y,m,dd]=d.split("-");return +dd+" "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][m-1]};
@@ -349,7 +366,7 @@ const TB=table(FX);const me=TB.find(t=>t.id==SEV),myPos=TB.indexOf(me)+1;
 const sevPlayed=FX.filter(f=>f.r&&(f.h==SEV||f.a==SEV));
 const resOf=f=>{const [x,y]=f.r,s=f.h==SEV?x-y:y-x;return s>0?"W":s<0?"L":"D"};
 const RW={W:"Victoria",D:"Empate",L:"Derrota"};
-$("form").innerHTML=sevPlayed.slice(-5).map((f,i,a)=>{const k=sevPlayed.length-a.length+i+1,home=f.h==SEV,opp=T[home?f.a:f.h][0];return `<i class="${resOf(f)}" tabindex="0" role="img" aria-label="${esc(RW[resOf(f)]+" "+(home?"ante el ":"en campo del ")+opp+", "+f.r.join("-")+", partido "+k+" de liga")}" data-tip="${esc(RW[resOf(f)]+" · "+fmtD(f.d)+"\n"+T[f.h][0]+" "+f.r.join("-")+" "+T[f.a][0]+"\nJornada "+k+" del Sevilla")}">${{W:"V",D:"E",L:"D"}[resOf(f)]}</i>`}).join("");
+const formOf=id=>{const all=FX.filter(f=>f.r&&(f.h==id||f.a==id));return all.slice(-5).map(f=>{const home=f.h==id,[x,y]=f.r,d=home?x-y:y-x,k=d>0?"W":d<0?"L":"D",opp=T[home?f.a:f.h][0];return `<i class="${k}" tabindex="0" role="img" aria-label="${esc(RW[k]+(home?" en casa contra ":" fuera contra ")+opp+", "+f.r.join("-"))}" data-tip="${esc(RW[k]+" · "+fmtD(f.d)+"\n"+T[f.h][0]+" "+f.r.join("-")+" "+T[f.a][0])}">${{W:"V",D:"E",L:"D"}[k]}</i>`}).join("")};
 let venue="all";
 const inVenue=home=>venue=="all"||(venue=="home")==!!home;
 const VN={all:"",home:"En casa",away:"Fuera"};
@@ -536,19 +553,24 @@ const R={};TB.forEach(t=>{R[t.id]={at:(t.gf+C*mu)/(t.p+C)/mu,df:(t.ga+C*mu)/(t.p
 const pois=l=>{const L=Math.exp(-l);let k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1};
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
 const ids=TB.map(t=>t.id),ix={};ids.forEach((id,i)=>ix[id]=i);
-const nextSev=rest.find(f=>f.h==SEV||f.a==SEV);const FORCE=new Map();
+// próximo partido: el primero sin resultado que no se haya quedado atrás (un aplazado conserva su fecha antigua)
+const dayStr=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(t);
+const sevRest=rest.filter(f=>f.h==SEV||f.a==SEV),NM=sevRest.find(f=>f.d>=dayStr(Date.now()-864e5))||null;
+const FORCE=new Map();
 const okK=(k,x,y)=>k=="1"?x>y:k=="2"?y>x:x==y;
-function simulate(N){const cnt=ids.map(()=>new Array(20).fill(0)),ptsSum=new Array(20).fill(0),sevPts=[];
+function simulate(N){const cnt=ids.map(()=>new Array(20).fill(0)),ptsSum=new Array(20).fill(0),sevPts=[],byNext={W:[0,0],D:[0,0],L:[0,0]};
  const base=TB.map(t=>[t.pts,t.gf-t.ga,t.gf]);
- for(let s=0;s<N;s++){const st=base.map(b=>b.slice()),na=ids.map(id=>R[id].at*Math.exp(.12*gauss())),nd=ids.map(id=>R[id].df*Math.exp(.12*gauss()));
+ for(let s=0;s<N;s++){let nk=null;const st=base.map(b=>b.slice()),na=ids.map(id=>R[id].at*Math.exp(.12*gauss())),nd=ids.map(id=>R[id].df*Math.exp(.12*gauss()));
   for(const f of rest){const h=ix[f.h],a=ix[f.a];let x,y;
    const fz=FORCE.get(f);
    if(fz&&fz.s){x=fz.s[0];y=fz.s[1]}
    else{const lh=hg*na[h]*nd[a],la=ag*na[a]*nd[h];let t=0;do{x=pois(lh);y=pois(la);t++}while(fz&&t<80&&!okK(fz.k,x,y));if(fz&&!okK(fz.k,x,y)){x=fz.k=="1"?1:0;y=fz.k=="2"?1:0}}
+   if(f===NM){const d=f.h==SEV?x-y:y-x;nk=d>0?"W":d<0?"L":"D"}
    st[h][1]+=x-y;st[a][1]+=y-x;st[h][2]+=x;st[a][2]+=y;if(x>y)st[h][0]+=3;else if(y>x)st[a][0]+=3;else{st[h][0]++;st[a][0]++}}
   const ord=ids.map((_,i)=>i).sort((i,j)=>st[j][0]-st[i][0]||st[j][1]-st[i][1]||st[j][2]-st[i][2]||Math.random()-.5);
+  if(nk){byNext[nk][0]++;if(ord.indexOf(ix[SEV])<6)byNext[nk][1]++}
   ord.forEach((t,p)=>{cnt[t][p]++;ptsSum[t]+=st[t][0]});sevPts.push(st[ix[SEV]][0])}
- return{cnt,ptsSum,sevPts,N}}
+ return{cnt,ptsSum,sevPts,N,byNext}}
 const pct=x=>x>=99.5?">99%":x<.5&&x>0?"<1%":Math.round(x)+"%";
 let BASE=null;
 const PPG={};TB.forEach(t=>PPG[t.id]=t.p?t.pts/t.p:0);
@@ -557,7 +579,7 @@ const dv=Object.values(DIF),dmin=Math.min(...dv),dmax=Math.max(...dv);
 const difCell=id=>{const t=dmax>dmin?(DIF[id]-dmin)/(dmax-dmin):.5,col=`hsl(${Math.round(130-130*t)} 62% 40%)`;return `<span class="diff" title="Media de puntos por partido de sus rivales restantes"><i><u style="width:${Math.round(15+85*t)}%;background:${col}"></u></i><b style="color:${col}">${DIF[id].toFixed(2).replace(".",",")}</b></span>`};
 const dl=(v,b,u)=>{if(b==null)return "";const d=v-b;if(Math.abs(d)<(u||.5))return "";return `<span class="dlt ${d>0?"up":"dn"}">${d>0?"▲":"▼"}${Math.abs(d).toFixed(u?1:0).replace(".",",")}</span>`};
 function renderSim(r){const c=r.cnt[ix[SEV]],z=[0,0,0,0,0];c.forEach((n,p)=>z[zoneOf(p+1)]+=n/r.N*100);
- const xpS=r.ptsSum[ix[SEV]]/r.N;if(!BASE)BASE={z:z.slice(),xp:xpS};const bz=FORCE.size?BASE.z:null;
+ const xpS=r.ptsSum[ix[SEV]]/r.N;if(!BASE){BASE={z:z.slice(),xp:xpS};drawNext(r)}const bz=FORCE.size?BASE.z:null;
  const eu=z[0]+z[1]+z[2];$("ptitle").textContent=eu>=z[3]&&eu>=z[4]?`${pct(eu)} de opciones de jugar en Europa, ${pct(z[0])} en Champions`:z[4]>z[3]?`${pct(z[4])} de riesgo de descenso`:`${pct(z[3])} de opciones de acabar en media tabla`;
  $("stack").innerHTML=z.map((v,i)=>`<div style="flex-basis:${v}%;background:${ZC[i]}" title="${ZN[i]}: ${pct(v)}">${v>=7?pct(v):""}</div>`).join("");
  $("legend").innerHTML=z.map((v,i)=>`<span><i style="background:${ZC[i]}"></i>${ZN[i]} <b>${pct(v)}</b>${bz?dl(v,bz[i]):""}</span>`).join("");
@@ -567,6 +589,33 @@ function renderSim(r){const c=r.cnt[ix[SEV]],z=[0,0,0,0,0];c.forEach((n,p)=>z[zo
  $("ptable").innerHTML=`<thead><tr><th>Equipo</th><th class="n">Pts</th><th class="n">Pts finales (media)</th><th class="n">Champions</th><th class="n">Europa o Conf.</th><th class="n">Descenso</th><th>Dificultad restante</th></tr></thead><tbody>`+rows.map(t=>`<tr class="${t.id==SEV?"sev":""}"><td>${esc(T[t.id][0])}</td><td class="n">${t.pts}</td><td class="n">${t.xp.toFixed(1)}</td><td class="n">${pct(t.ucl)}</td><td class="n">${pct(t.eur)}</td><td class="n">${pct(t.rel)}</td><td>${difCell(t.id)}</td></tr>`).join("")+"</tbody>";
  progData=r.sevPts.slice().sort((a,b)=>a-b);drawProg()}
 let progData=null;
+// ---------- portada: próximo partido ----------
+const probs1X2=f=>{const lh=hg*R[f.h].at*R[f.a].df,la=ag*R[f.a].at*R[f.h].df,P=l=>{const o=[Math.exp(-l)];for(let k=1;k<13;k++)o.push(o[k-1]*l/k);return o},H=P(lh),A=P(la),o=[0,0,0];
+ H.forEach((p,x)=>A.forEach((q,y)=>o[x>y?0:x==y?1:2]+=p*q));const s=o[0]+o[1]+o[2];return o.map(v=>v/s*100)};
+// redondeo que siempre suma 100
+const round100=v=>{const o=v.map(Math.floor);let k=100-o.reduce((a,b)=>a+b,0);v.map((x,i)=>[x-o[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,k).forEach(([,i])=>o[i]++);return o};
+function countdown(){const el=$("nxcd");if(!el)return;const ko=DATA.KO?.[NM.d],now=Date.now(),days=Math.round((Date.parse(NM.d)-Date.parse(dayStr(now)))/864e5);let t;
+ if(ko?.[1]){const m=Math.ceil((Date.parse(ko[0])-now)/6e4);t=m<=-120?"Esperando el resultado":m<=0?"En juego":days==0?(m<60?`Empieza en ${m} min`:`Hoy, en ${Math.floor(m/60)} h ${m%60} min`):""}
+ el.textContent=t||(days<0?"Esperando el resultado":days==0?"Hoy":days==1?"Mañana":`Faltan ${days} días`)}
+function drawNext(r){const el=$("next");if(!NM){el.hidden=true;return}
+ const home=NM.h==SEV,opp=home?NM.a:NM.h,ko=DATA.KO?.[NM.d],p=probs1X2(NM),q=round100(home?p:[p[2],p[1],p[0]]),on=T[opp][0];
+ const long=new Date(NM.d+"T12:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Madrid"});
+ const hour=ko?.[1]?new Date(ko[0]).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"}):"hora por confirmar";
+ const vt={h:venueTable("home"),a:venueTable("away")};
+ const row=id=>{const t=TB.find(x=>x.id==id),k=id==NM.h?"h":"a",v=vt[k].find(x=>x.id==id);
+  return `<div class="nxt">${crest(id,44)}<h2>${esc(T[id][0])}</h2><div class="form">${formOf(id)}</div><small>${TB.indexOf(t)+1}º con ${t.pts} puntos · ${k=="h"?"en casa":"fuera"}: ${v.w} V, ${v.d} E, ${v.l} D</small></div>`};
+ const prev=FX.find(f=>f.r&&f.h==NM.a&&f.a==NM.h),last=sevPlayed[sevPlayed.length-1];
+ const cond=[["W","si gana"],["D","si empata"],["L","si pierde"]].filter(([k])=>r.byNext[k][0]>=100);
+ el.innerHTML=`<div class="nxtop"><span>${esc(long[0].toUpperCase()+long.slice(1))}, ${hour} · ${home?"en el Sánchez-Pizjuán":"fuera de casa"}</span><span class="cd" id="nxcd"></span></div>
+ <div class="nxgrid"><div>${row(NM.h)}${row(NM.a)}${prev?`<p class="nxl">En la ida: ${esc(T[prev.h][0])} ${prev.r.join("-")} ${esc(T[prev.a][0])}</p>`:""}</div>
+ <div><div class="nxp" role="img" aria-label="Gana el Sevilla ${q[0]}%, empate ${q[1]}%, gana el ${esc(on)} ${q[2]}%"><i class="s" style="flex:${q[0]} 1 0">${q[0]}%</i><i class="d" style="flex:${q[1]} 1 0">${q[1]}%</i><i class="o" style="flex:${q[2]} 1 0">${q[2]}%</i></div>
+ <div class="nxl" aria-hidden="true"><span><i style="background:var(--red)"></i>Gana el Sevilla</span><span><i style="background:#8a6a6d"></i>Empate</span><span><i style="background:#fff"></i>Gana el ${esc(on)}</span></div>
+ ${cond.length?`<p class="nxs">Opciones de acabar en Europa</p><div class="nxif">${cond.map(([k,l])=>`<div><b>${pct(r.byNext[k][1]/r.byNext[k][0]*100)}</b><span>${l}</span></div>`).join("")}</div>`:""}</div></div>
+ <div class="nxbtn"><button id="nxsim">Probar un pronóstico</button>${last?`<button id="nxlast">Último partido: ${esc(T[last.h][0])} ${last.r.join("-")} ${esc(T[last.a][0])}</button>`:""}</div>`;
+ el.hidden=false;countdown();
+ $("nxsim").onclick=()=>$("whatif").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+ if(last)$("nxlast").onclick=()=>{setVenue("all");$("matches").querySelector(`[data-i="${M.length-1}"]`).click()}}
+if(NM)setInterval(countdown,30000);
 const cum=id=>{let s=0;return FX.filter(f=>f.r&&(f.h==id||f.a==id)).map(f=>{const [x,y]=f.r,d=f.h==id?x-y:y-x;s+=d>0?3:d==0?1:0;return s})};
 const svP=$("prog");
 function drawProg(){if(!progData)return;const W=svP.clientWidth,H=svP.clientHeight;if(!W)return;const pad={l:34,r:14,t:14,b:26};
@@ -582,7 +631,7 @@ function drawProg(){if(!progData)return;const W=svP.clientWidth,H=svP.clientHeig
  g+=`<text x="${X(38)-4}" y="${Y(p50)-8}" text-anchor="end" font-size="13" font-weight="600" fill="var(--redk)">${p50} pts</text>`;
  svP.innerHTML=g;$("prognote").innerHTML=`<span style="color:var(--redk);font-weight:600">Sevilla</span> frente a <span style="color:#2f9e6f;font-weight:600">Betis</span>. La cuña roja va del 10% al 90% de las simulaciones: entre ${p10} y ${p90} puntos, con ${p50} como valor central.`}
 const roP=new ResizeObserver(drawProg);roP.observe(svP);
-const NXT=rest.filter(f=>f.h==SEV||f.a==SEV).slice(0,5);
+const NXT=sevRest.slice(0,5);
 $("whatif").innerHTML=`<div class="wihead"><div><b>¿Qué pasa si...?</b> <span class="note">Fija un pronóstico (1, X, 2 o un marcador exacto) en los próximos partidos y la simulación se rehace al momento.</span></div><button id="wreset">Quitar pronósticos</button></div>`+
  NXT.map((f,i)=>`<div class="wirow" data-i="${i}"><span class="wd">${fmtD(f.d)}</span><span class="wm">${crest(f.h,24)}${esc(T[f.h][0])} <span class="note">–</span> ${crest(f.a,24)}${esc(T[f.a][0])}</span><div class="seg" role="group" aria-label="Pronóstico ${esc(T[f.h][0]+" contra "+T[f.a][0])}">${[["","Simular"],["1","1"],["X","X"],["2","2"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===""}" title="${{"":"Sin pronóstico, lo decide la simulación","1":"Gana "+T[f.h][0],"X":"Empate","2":"Gana "+T[f.a][0]}[k]}">${l}</button>`).join("")}</div><span class="wsc"><input type="number" min="0" max="15" inputmode="numeric" placeholder="–" aria-label="Goles ${esc(T[f.h][0])}"><span>–</span><input type="number" min="0" max="15" inputmode="numeric" placeholder="–" aria-label="Goles ${esc(T[f.a][0])}"></span></div>`).join("")+`<div class="wiout" id="wiout" aria-live="polite"></div>`;
 let simT=0;const resim=()=>{clearTimeout(simT);$("wiout").style.opacity=.5;simT=setTimeout(()=>{renderSim(simulate(10000));$("wiout").style.opacity=1},120)};
@@ -706,7 +755,7 @@ $("memcopy").onclick=async()=>{if(!some())return;const L={donde:"Dónde",quien:"
 $("memload").onclick=()=>$("memfile").click();
 $("memfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const r=okMem(JSON.parse(await f.text()));if(!Object.keys(r).length)throw 0;mem={...mem,...r};fill();msg(store()?"Copia recuperada en este dispositivo.":"Copia cargada, pero este navegador no deja guardarla.")}catch(x){msg("Ese archivo no es una copia de tus momentos. No se ha cambiado nada.")}};
 }
-setTimeout(()=>renderSim(simulate(10000)),30);
+renderSim(simulate(10000));
 }
 </script>
 </body>
