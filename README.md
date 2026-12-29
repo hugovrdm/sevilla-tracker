@@ -10,6 +10,7 @@ Web: https://hugovrdm.github.io/sevilla-tracker/
 - `src/template.html`: la plantilla. `python build.py` mete los datos y genera `index.html`.
 - `scripts/update.mjs`: descarga ESPN, entrena el modelo de xG con todos los tiros de LaLiga y escribe `src/data.json` (caché en `src/cache/`).
 - `.github/workflows/update.yml`: lo ejecuta tres veces al día y publica si hay cambios. También se puede lanzar a mano desde la pestaña Actions.
+- `banner.webp`: el Sánchez-Pizjuán de noche, de [Miguelazo84](https://commons.wikimedia.org/wiki/File:Sevilla2-1Lega20182.jpg), CC BY-SA 4.0, recortada. `crests/`: escudos (propiedad de cada club), que `update.mjs` descarga de ESPN si falta alguno.
 - `src/videos.json`: resumen de DAZN de cada partido y, si se han medido, los segundos de cada gol. Los resúmenes nuevos se buscan solos en el canal de DAZN.
 
 Datos: ESPN, actualizados automáticamente. Vídeos: resúmenes de DAZN Fútbol en YouTube. Fotos: Wikimedia Commons (créditos en el pie de la página). Proyecto no oficial.

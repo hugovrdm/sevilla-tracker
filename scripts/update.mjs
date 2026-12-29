@@ -1,7 +1,7 @@
 // Descarga los datos públicos de ESPN y regenera src/data.json.
 // Uso: node scripts/update.mjs   (Node 18 o superior, sin dependencias)
 // Lo ejecuta cada noche .github/workflows/update.yml; también se puede lanzar a mano.
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -195,6 +195,19 @@ async function main() {
   }
   const FX = [...ev.values()].sort((a, b) => a.iso.localeCompare(b.iso) || a.h - b.h);
   if (FX.length < 370) throw new Error(`Solo ${FX.length} partidos en el calendario`);
+
+  // escudos: se descargan una sola vez; si falta alguno, la página dibuja uno con las siglas
+  const crestDir = path.join(root, "crests");
+  await mkdir(crestDir, { recursive: true });
+  for (const t of teams) {
+    const file = path.join(crestDir, `${t}.png`);
+    if (await access(file).then(() => true, () => false)) continue;
+    try {
+      const r = await fetch(`https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/${t}.png&w=160&h=160`);
+      if (!r.ok || !/^image\/png/.test(r.headers.get("content-type") || "")) throw new Error(`HTTP ${r.status}`);
+      await writeFile(file, Buffer.from(await r.arrayBuffer()));
+    } catch (e) { console.log(`Escudo ${t} no descargado: ${e.message}`) }
+  }
 
   // 2) detalle de cada partido jugado (se guarda en caché; solo se descargan los nuevos)
   let fetched = 0;
