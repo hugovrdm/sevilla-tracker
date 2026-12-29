@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A src index.html
+          git add -A src crests index.html
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "Datos actualizados $(date -u +%F)"
           git push
