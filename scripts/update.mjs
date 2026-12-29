@@ -38,7 +38,7 @@ export function eventsFromSchedule(j) {
     const c = e.competitions[0], h = c.competitors.find(x => x.homeAway == "home"), a = c.competitors.find(x => x.homeAway == "away");
     const done = !!(c.status?.type?.completed ?? e.status?.type?.completed);
     const sc = x => x.score == null ? null : typeof x.score == "object" ? +(x.score.value ?? x.score.displayValue) : +x.score;
-    return { id: e.id, iso: e.date, d: madridDate(e.date), h: +h.team.id, a: +a.team.id, r: done ? [sc(h), sc(a)] : null };
+    return { id: e.id, iso: e.date, tv: (e.timeValid ?? c.timeValid) !== false, d: madridDate(e.date), h: +h.team.id, a: +a.team.id, r: done ? [sc(h), sc(a)] : null };
   });
 }
 
@@ -248,7 +248,9 @@ async function main() {
   await writeFile(path.join(src, "videos.json"), JSON.stringify(videos, null, 1));
 
   const RES = FX.map(f => `${f.d},${f.h},${f.a},${f.r ? f.r.join("-") : ""}`).join(";") + ";";
-  const out = { updated: new Date().toISOString(), RES, M, P, PREV, SHOTS, xg };
+  // hora de saque de los próximos partidos del Sevilla: {fecha: [ISO, hora confirmada (1/0)]}
+  const KO = Object.fromEntries(FX.filter(f => !f.r && (f.h == SEV || f.a == SEV)).map(f => [f.d, [f.iso, f.tv ? 1 : 0]]));
+  const out = { updated: new Date().toISOString(), RES, KO, M, P, PREV, SHOTS, xg };
   const old = await readJ(path.join(src, "data.json"), null);
   if (old && JSON.stringify({ ...old, updated: 0 }) == JSON.stringify({ ...out, updated: 0 })) out.updated = old.updated;
   await writeFile(path.join(src, "data.json"), JSON.stringify(out));
